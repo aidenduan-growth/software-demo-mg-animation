@@ -18,6 +18,20 @@ Start with [`SKILL.md`](./SKILL.md). It explains when to use each part and holds
 - **macOS** with Xcode Command Line Tools (`swiftc` available in `$PATH`; check with `swiftc --version`).
 - No `node`, `python`, or `ffmpeg` needed.
 
+
+## Run the bundled UI example
+
+From the repository root on macOS:
+
+```bash
+mkdir -p .build
+swiftc -O "$PWD/skills/software-demo-mg-animation/examples/render.swift" -o .build/render-demo
+DEMO_OUTPUT_DIR="$PWD/.build/demo" .build/render-demo --preview
+DEMO_OUTPUT_DIR="$PWD/.build/demo" .build/render-demo --mp4
+```
+
+The renderer reads assets beside its source file. Preview PNGs are written to `.build/demo/preview/`; the MP4 is written to `.build/demo/output/FigureLabs-MG-Optimized-v3.mp4`. Use `DEMO_ASSETS_DIR` for a different asset directory. The Skills CLI installation below requires Node.js/`npx`; the renderer itself does not.
+
 ## Installation
 
 From this repository, with the Skills CLI:

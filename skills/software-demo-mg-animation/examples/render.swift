@@ -1604,8 +1604,14 @@ final class Renderer {
 
 // MARK: - Output Modes (--preview PNGs / --mp4 H.264)
 
-let baseDir = "/Users/f/.gemini/antigravity/scratch/figurelabs-mg-animation"
-let renderer = Renderer(assetsDir: "\(baseDir)/assets")
+// Example assets live beside this source file. Output can be redirected without
+// changing the renderer or depending on the original author's machine.
+let sourceDir = URL(fileURLWithPath: #filePath).deletingLastPathComponent().path
+let baseDir = ProcessInfo.processInfo.environment["DEMO_OUTPUT_DIR"]
+    ?? FileManager.default.currentDirectoryPath
+let assetsDir = ProcessInfo.processInfo.environment["DEMO_ASSETS_DIR"]
+    ?? "\(sourceDir)/assets"
+let renderer = Renderer(assetsDir: assetsDir)
 
 let args = CommandLine.arguments
 
@@ -1658,6 +1664,7 @@ if args.contains("--preview") {
 } else if args.contains("--mp4") {
     let outPath = "\(baseDir)/output/FigureLabs-MG-Optimized-v3.mp4"
     let outURL = URL(fileURLWithPath: outPath)
+    try FileManager.default.createDirectory(at: outURL.deletingLastPathComponent(), withIntermediateDirectories: true)
     try? FileManager.default.removeItem(at: outURL)
 
     let writer = try AVAssetWriter(outputURL: outURL, fileType: .mp4)

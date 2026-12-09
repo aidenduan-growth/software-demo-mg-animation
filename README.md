@@ -1,44 +1,80 @@
-# Software Demo MG Animation Skills
+# Software Demo Motion Graphics
 
-<p align="center"><a href="./README.zh-CN.md">简体中文</a></p>
+**Turn software product workflows into demo videos, vertical ads, and brand promos with AI agents.**
 
-Agent Skills for making software product demo motion-graphics (MG) videos in native macOS Swift at 60fps. Each skill is a folder under [`skills/`](./skills) with a `SKILL.md` that an AI coding agent (Codex, Claude Code, Cursor, and others) can read and follow.
+Designed for product marketers and growth teams who need to explain a feature, demonstrate a workflow, or adapt a product story to different placements.
 
-## Skills
+[简体中文](./README.zh-CN.md) · [Aiden Duan's growth portfolio](https://github.com/aidenduan-growth)
 
-| Skill | What it does | Requirements |
+## See the output
+
+![Rendered UI animation from the included FigureLabs example](./docs/demo-preview.gif)
+
+*Short UI animation rendered from the included FigureLabs example. This lightweight GIF is a preview; the Swift renderer exports 1920 × 1080 H.264 video at 60fps.*
+
+## Choose a format
+
+| Marketing task | Format | Included material |
 | --- | --- | --- |
-| [`software-demo-mg-animation`](./skills/software-demo-mg-animation) | Makes software product demo MG videos in native macOS Swift at 60fps: landscape UI demos, 9:16 text-to-video showcase ads, and multi-scene brand/product promo films with stereo sound effects | macOS with Xcode Command Line Tools (`swiftc`) |
+| Explain a feature or show a product workflow | 1920 × 1080 landscape | UI renderers, storyboard patterns, and FigureLabs sample assets |
+| Showcase a generated video in an ad | 1080 × 1920 vertical | Layout template with a hero clip, prompt text, reference frames, and multilingual support |
+| Tell a brand or product launch story | 1920 × 1080 landscape with stereo audio | Multi-scene renderers, stitching tools, and promo architecture notes |
 
-## Install
+**Runtime:** macOS with Xcode Command Line Tools (`swiftc`). The renderer uses native Swift frameworks.
+
+## Use with an AI agent
+
+Install with the Skills CLI; this installation route requires Node.js/`npx`:
 
 ```bash
 npx skills add aidenduan-growth/software-demo-mg-animation --skill software-demo-mg-animation
 ```
 
-Or copy the [`skills/software-demo-mg-animation/`](./skills/software-demo-mg-animation) folder into your agent's skills directory. See the [skill README](./skills/software-demo-mg-animation/README.md) for paths per agent.
+Or copy [the skill folder](./skills/software-demo-mg-animation/) into your agent's skills directory. See [agent-specific paths](./skills/software-demo-mg-animation/README.md#installation).
 
-## Use
-
-Ask your agent explicitly, for example:
+Give the agent a concrete brief:
 
 ```text
-Use $software-demo-mg-animation to make a 1920×1080 UI demo of this product.
+Use $software-demo-mg-animation to make a 1920×1080 product demo.
+
+Audience: researchers evaluating the product.
+Goal: show one workflow from a prompt to an editable scientific figure.
+Inputs: the supplied logo, screenshots, and example result.
+Deliverables: a storyboard, preview frames, and a 60fps MP4.
+Use the supplied product claims and flag any missing assets before rendering.
 ```
+
+## Run the included UI demo
+
+After cloning the repository, run these commands from its root on macOS:
+
+```bash
+mkdir -p .build
+swiftc -O "$PWD/skills/software-demo-mg-animation/examples/render.swift" -o .build/render-demo
+DEMO_OUTPUT_DIR="$PWD/.build/demo" .build/render-demo --preview
+DEMO_OUTPUT_DIR="$PWD/.build/demo" .build/render-demo --mp4
+```
+
+Preview images are written to `.build/demo/preview/`; the video is written to `.build/demo/output/FigureLabs-MG-Optimized-v3.mp4`. The source locates its bundled assets beside the renderer. Set `DEMO_ASSETS_DIR` to use another asset directory.
+
+## Prepare your own project
+
+Supply the product logo, UI references, approved copy, target audience, aspect ratio, and the workflow to demonstrate. The examples use FigureLabs; adapt the interface, assets, and brand colors for another product.
+
+The vertical showcase needs your source video and reference images. The brand-promo examples also reference partner icons and layered figures that are not bundled; supply those assets for your project.
+
+[Read the full skill guide →](./skills/software-demo-mg-animation/README.md) · [Browse the skill instructions →](./skills/software-demo-mg-animation/SKILL.md)
 
 ## Repository layout
 
 ```text
-.
-├── README.md
-├── README.zh-CN.md
-└── skills/
-    └── software-demo-mg-animation/
-        ├── SKILL.md
-        ├── README.md
-        ├── references/
-        ├── scripts/
-        ├── examples/
-        ├── t2v-showcase/
-        └── brand-promo/
+docs/                              Preview for this README
+skills/software-demo-mg-animation/
+├── SKILL.md                       Agent instructions
+├── README.md                      Detailed guide
+├── examples/                      UI renderers and sample assets
+├── references/                    Rendering and storyboard patterns
+├── scripts/                       Supporting utilities
+├── t2v-showcase/                   Vertical showcase template
+└── brand-promo/                    Multi-scene promo renderers
 ```
